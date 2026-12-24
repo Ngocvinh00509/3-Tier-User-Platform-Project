@@ -3,238 +3,399 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DevOps Shack User Management App</title>
+  <meta name="theme-color" content="#f5f7fb">
+  <title>User Management</title>
   <style>
+    :root {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f5f7fb;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      background-color: #f0f4f8;
-      color: #333;
+      min-width: 320px;
+      min-height: 100vh;
       margin: 0;
-      padding: 0;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(80, 107, 235, 0.09), transparent 34rem),
+        #f5f7fb;
     }
 
-    .navbar {
-      background-color: #007bff;
-      padding: 10px 20px;
+    .topbar {
+      height: 72px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      color: white;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      border-bottom: 1px solid #e8ebf2;
+      background: rgba(255, 255, 255, 0.88);
     }
 
-    .navbar a {
-      text-decoration: none;
-      margin-left: 20px;
-      font-weight: bold;
-      padding: 8px 15px;
-      border-radius: 3px;
-      color: #ffffff;
-      transition: background-color 0.3s ease-in-out;
-    }
-
-    .navbar a:hover {
-      background-color: rgba(255, 255, 255, 0.1);
-    }
-
-    .home { background-color: #1e90ff; }
-    .youtube { background-color: #ff0000; }
-    .courses { background-color: #ff6347; }
-    .telegram { background-color: #0088cc; }
-    .instagram { background-color: #833ab4; }
-
-    .container {
-      flex: 1;
+    .topbar-inner {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
       display: flex;
-      justify-content: center;
       align-items: center;
-      padding: 20px;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
-    .content {
-      background-color: #fff;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-      width: 100%;
-      max-width: 800px;
-      animation: fadeIn 1s ease-in-out;
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: #fff;
+      background: linear-gradient(145deg, #6678f2, #4759d6);
+      box-shadow: 0 5px 12px rgba(71, 89, 214, 0.22);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+    main {
+      width: min(960px, calc(100% - 48px));
+      margin: 58px auto;
+    }
+
+    .page-heading {
+      margin-bottom: 28px;
     }
 
     h1 {
-      text-align: center;
-      color: #007bff;
-      margin-bottom: 20px;
-      font-size: 24px;
+      margin: 0;
+      color: #172033;
+      font-size: clamp(28px, 4vw, 36px);
+      line-height: 1.2;
+      letter-spacing: -0.045em;
     }
 
-    h2 {
-      color: #555;
-      margin-bottom: 10px;
-      font-size: 20px;
+    .page-heading p {
+      margin: 9px 0 0;
+      color: #727d91;
+      font-size: 15px;
+      line-height: 1.6;
     }
 
-    .form-container {
-      margin-bottom: 20px;
+    .panel {
+      margin-bottom: 22px;
+      padding: 26px;
+      border: 1px solid #e8ebf2;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 10px 30px rgba(28, 39, 67, 0.045);
     }
 
-    .form-group {
-      margin-bottom: 15px;
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .panel-heading h2 {
+      margin: 0;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .panel-heading p {
+      margin: 4px 0 0;
+      color: #8791a3;
+      font-size: 13px;
+    }
+
+    .section-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      color: #5266df;
+      background: #eef0ff;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+      align-items: end;
+      gap: 16px;
     }
 
     .form-group label {
       display: block;
-      margin-bottom: 5px;
-      font-weight: bold;
+      margin-bottom: 8px;
+      color: #465166;
+      font-size: 13px;
+      font-weight: 600;
     }
 
-    .form-group input, .form-group select {
-      width: calc(100% - 20px);
-      padding: 8px;
-      margin-right: 10px;
-      border: 1px solid #ddd;
-      border-radius: 4px;
-    }
-
-    .form-group button {
+    .form-group input,
+    .form-group select {
       width: 100%;
-      background-color: #28a745;
+      height: 44px;
+      padding: 0 12px;
+      border: 1px solid #dfe4ed;
+      border-radius: 9px;
+      outline: none;
+      color: #263248;
+      background: #fff;
+      font: inherit;
+      font-size: 14px;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .form-group input::placeholder {
+      color: #a4adbc;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: #6879ed;
+      box-shadow: 0 0 0 3px rgba(104, 121, 237, 0.13);
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .submit-btn {
+      min-height: 44px;
+      padding: 0 17px;
+      border: 0;
+      border-radius: 9px;
       color: #fff;
-      border: none;
-      padding: 10px;
-      border-radius: 4px;
+      background: #5266df;
+      font-size: 14px;
+      font-weight: 650;
+      white-space: nowrap;
       cursor: pointer;
-      font-size: 16px;
-      transition: background-color 0.3s ease;
+      box-shadow: 0 4px 10px rgba(82, 102, 223, 0.18);
+      transition: background 150ms ease, transform 150ms ease;
     }
 
-    .form-group button:hover {
-      background-color: #218838;
+    .submit-btn:hover {
+      background: #4054cc;
+      transform: translateY(-1px);
     }
 
-    .user-list-container {
-      margin-top: 20px;
+    .submit-btn:focus-visible,
+    #userList li button:focus-visible {
+      outline: 3px solid rgba(104, 121, 237, 0.35);
+      outline-offset: 2px;
     }
 
-    ul {
-      list-style: none;
-      padding-left: 0;
-    }
-
-    li {
-      padding: 10px;
-      border-bottom: 1px solid #ddd;
+    .list-heading {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: background-color 0.3s;
+      margin-bottom: 16px;
     }
 
-    li:last-child {
-      border-bottom: none;
+    .list-heading .panel-heading {
+      margin: 0;
     }
 
-    li:hover {
-      background-color: #f9f9f9;
+    .list-label {
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: #59677f;
+      background: #f1f3f8;
+      font-size: 12px;
+      font-weight: 600;
     }
 
-    .buttons-container {
+    #userList {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    #userList:empty::after {
+      display: block;
+      padding: 30px 16px;
+      border: 1px dashed #dfe4ed;
+      border-radius: 10px;
+      color: #8791a3;
+      content: "No users yet. Add your first user above.";
+      font-size: 14px;
+      text-align: center;
+    }
+
+    #userList li {
       display: flex;
-      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 15px 4px;
+      border-bottom: 1px solid #edf0f5;
+      color: #465166;
+      font-size: 14px;
+      line-height: 1.5;
     }
 
-    .edit, .delete {
-      background-color: transparent;
-      color: #333;
-      border: 2px solid;
-      border-radius: 3px;
-      padding: 5px 10px;
+    #userList li:last-child {
+      border-bottom: 0;
+      padding-bottom: 2px;
+    }
+
+    #userList li button {
+      padding: 7px 11px;
+      border: 1px solid #e1e5ed;
+      border-radius: 7px;
+      color: #59677f;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.3s, border-color 0.3s;
+      transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
     }
 
-    .edit {
-      border-color: #ffc107;
-      color: #ffc107;
+    #userList li button.edit:hover {
+      border-color: #cdd4ff;
+      color: #475bd2;
+      background: #f3f4ff;
     }
 
-    .delete {
-      border-color: #dc3545;
-      color: #dc3545;
+    #userList li button.delete {
+      color: #c04c5b;
     }
 
-    .edit:hover {
-      background-color: #ffc107;
-      color: #fff;
+    #userList li button.delete:hover {
+      border-color: #f2cdd2;
+      background: #fff5f6;
     }
 
-    .delete:hover {
-      background-color: #dc3545;
-      color: #fff;
+    @media (max-width: 760px) {
+      main {
+        margin: 38px auto;
+      }
+
+      .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .submit-btn {
+        grid-column: 1 / -1;
+      }
     }
 
+    @media (max-width: 520px) {
+      .topbar {
+        height: 64px;
+      }
+
+      .topbar-inner,
+      main {
+        width: min(100% - 32px, 960px);
+      }
+
+      main {
+        margin: 30px auto;
+      }
+
+      .panel {
+        padding: 20px 17px;
+        border-radius: 13px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .submit-btn {
+        grid-column: auto;
+      }
+
+      #userList li {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="navbar">
-    <div class="logo">DevOps Shack</div>
-    <div class="links">
-      <a href="/" class="home">Home</a>
-      <a href="https://www.youtube.com/@devopsshack/videos" class="youtube" target="_blank" rel="noopener noreferrer">YouTube</a>
-      <a href="https://www.devopsshack.com/" class="courses" target="_blank" rel="noopener noreferrer">Courses</a>
-      <a href="https://t.me/+9roGPjX1YI42Yzdl" class="telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
-      <a href="https://www.instagram.com/devopsshack/" class="instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+          <path d="M16 20v-1.6a3.4 3.4 0 0 0-3.4-3.4H6.4A3.4 3.4 0 0 0 3 18.4V20m16 0v-1.6a3.4 3.4 0 0 0-2.5-3.28M14 4.12a3.4 3.4 0 0 1 0 6.56M9.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span>User Management</span>
     </div>
-  </div>
+  </header>
 
-  <div class="container">
-    <div class="content">
-      <h1>DevOps Shack User Management App</h1>
+  <main>
+    <section class="page-heading" aria-labelledby="page-title">
+      <h1 id="page-title">Users</h1>
+      <p>Manage your team members and their access roles.</p>
+    </section>
 
-      <!-- Add User Form -->
-      <div class="form-container">
-        <h2>Add User</h2>
-        <form id="addUserForm">
-          <div class="form-group">
-            <label for="name">Name:</label>
-            <input type="text" id="name" placeholder="Name" required />
-          </div>
-          <div class="form-group">
-            <label for="email">Email:</label>
-            <input type="email" id="email" placeholder="Email" required />
-          </div>
-          <div class="form-group">
-            <label for="role">Role:</label>
-            <select id="role" required>
-              <option value="User">User</option>
-              <option value="Admin">Admin</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <button type="submit" class="submit-btn">Add User</button>
-          </div>
-        </form>
+    <section class="panel" aria-labelledby="add-user-title">
+      <div class="panel-heading">
+        <span class="section-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+            <path d="M12 5v14m-7-7h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div>
+          <h2 id="add-user-title">Add a user</h2>
+          <p>Enter the details below to add a team member.</p>
+        </div>
       </div>
 
-      <!-- User List -->
-      <div class="user-list-container">
-        <h2>User List</h2>
-        <ul id="userList">
-          <!-- User items will be dynamically added here -->
-        </ul>
+      <form id="addUserForm" class="form-grid">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="e.g. Alex Morgan" autocomplete="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="alex@example.com" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+          <label for="role">Role</label>
+          <select id="role" name="role" required>
+            <option value="User">User</option>
+            <option value="Admin">Admin</option>
+          </select>
+        </div>
+        <button type="submit" class="submit-btn">Add user</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="user-list-title">
+      <div class="list-heading">
+        <div class="panel-heading">
+          <div>
+            <h2 id="user-list-title">Team members</h2>
+            <p>View and manage your current users.</p>
+          </div>
+        </div>
+        <span class="list-label">User directory</span>
       </div>
-    </div>
-  </div>
+      <ul id="userList" aria-live="polite"></ul>
+    </section>
+  </main>
 
   <script src="bundle.js"></script>
 </body>
 </html>
-
