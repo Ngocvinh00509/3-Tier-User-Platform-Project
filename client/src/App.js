@@ -41,27 +41,17 @@ function App() {
 
     return (
         <div className="app">
-            <div className="navbar">
-                <div className="brand">DevOps Shack</div>
-                <div className="nav-links">
-                    <a className="home" href="/">Home</a>
-                    <a className="youtube" href="https://www.youtube.com/@devopsshack/videos">YouTube</a>
-                    <a className="courses" href="https://www.devopsshack.com/">Courses</a>
-                    <a className="telegram" href="https://t.me/+9roGPjX1YI42Yzdl">Telegram</a>
-                    <a className="instagram" href="https://www.instagram.com/devopsshack/">Instagram</a>
-                </div>
-            </div>
-            <h1>DevOps Shack User Management App</h1>
-            <div className="form-container">
-                <input type="text" placeholder="New user name" value={name} onChange={(e) => setName(e.target.value)} />
-                <input type="email" placeholder="New user email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <h1>User Management</h1>
+            <form className="form-container" onSubmit={handleSubmit}>
+                <input type="text" placeholder="New user name" value={name} onChange={(e) => setName(e.target.value)} required />
+                <input type="email" placeholder="New user email" value={email} onChange={(e) => setEmail(e.target.value)} required />
                 <select value={role} onChange={(e) => setRole(e.target.value)}>
                     <option value="">Select role</option>
                     <option value="Admin">Admin</option>
                     <option value="User">User</option>
                 </select>
-                <button onClick={handleSubmit}>Add User</button>
-            </div>
+                <button type="submit">Add User</button>
+            </form>
             <ul className="user-list">
                 {users.map(user => (
                     <li key={user.id} className="user-item">

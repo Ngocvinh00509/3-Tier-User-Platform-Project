@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f7fb">
+  <meta name="theme-color" content="#fff7f7">
   <title>User Management</title>
   <style>
     :root {
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: #172033;
-      background: #f5f7fb;
+      background: #fff7f7;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -25,8 +25,8 @@
       min-height: 100vh;
       margin: 0;
       background:
-        radial-gradient(ellipse at 12% 0%, rgba(80, 107, 235, 0.09), transparent 34rem),
-        #f5f7fb;
+        radial-gradient(ellipse at 12% 0%, rgba(198, 40, 57, 0.09), transparent 34rem),
+        #fff7f7;
     }
 
     .topbar {
@@ -55,8 +55,8 @@
       place-items: center;
       border-radius: 10px;
       color: #fff;
-      background: linear-gradient(145deg, #6678f2, #4759d6);
-      box-shadow: 0 5px 12px rgba(71, 89, 214, 0.22);
+      background: linear-gradient(145deg, #e34a59, #b51f31);
+      box-shadow: 0 5px 12px rgba(181, 31, 49, 0.22);
     }
 
     main {
@@ -117,8 +117,8 @@
       display: grid;
       place-items: center;
       border-radius: 11px;
-      color: #5266df;
-      background: #eef0ff;
+      color: #b51f31;
+      background: #fff0f1;
     }
 
     .form-grid {
@@ -157,8 +157,8 @@
 
     .form-group input:focus,
     .form-group select:focus {
-      border-color: #6879ed;
-      box-shadow: 0 0 0 3px rgba(104, 121, 237, 0.13);
+      border-color: #d33a49;
+      box-shadow: 0 0 0 3px rgba(211, 58, 73, 0.13);
     }
 
     button {
@@ -171,23 +171,23 @@
       border: 0;
       border-radius: 9px;
       color: #fff;
-      background: #5266df;
+      background: #c62839;
       font-size: 14px;
       font-weight: 650;
       white-space: nowrap;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(82, 102, 223, 0.18);
+      box-shadow: 0 4px 10px rgba(198, 40, 57, 0.18);
       transition: background 150ms ease, transform 150ms ease;
     }
 
     .submit-btn:hover {
-      background: #4054cc;
+      background: #a91f2f;
       transform: translateY(-1px);
     }
 
     .submit-btn:focus-visible,
     #userList li button:focus-visible {
-      outline: 3px solid rgba(104, 121, 237, 0.35);
+      outline: 3px solid rgba(211, 58, 73, 0.35);
       outline-offset: 2px;
     }
 
@@ -258,13 +258,13 @@
     }
 
     #userList li button.edit:hover {
-      border-color: #cdd4ff;
-      color: #475bd2;
-      background: #f3f4ff;
+      border-color: #f0c4c9;
+      color: #a91f2f;
+      background: #fff1f2;
     }
 
     #userList li button.delete {
-      color: #c04c5b;
+      color: #b42332;
     }
 
     #userList li button.delete:hover {
